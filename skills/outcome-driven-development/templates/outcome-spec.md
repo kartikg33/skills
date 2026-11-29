@@ -36,6 +36,10 @@ Out of scope:
 - `docs/legacy/**`
 - dependency upgrades
 
+Non-goals:
+
+- <what this work deliberately will not attempt>
+
 ## Constraints
 
 - No breaking API changes.
@@ -47,6 +51,7 @@ Out of scope:
 See `decision-record.md` for significant decisions. Summary:
 
 - <decision and short reason>
+- <new surface/dependency/service/config/migration, if any, and its acceptance or lifecycle reason>
 
 ## Interfaces
 
@@ -54,6 +59,12 @@ See `decision-record.md` for significant decisions. Summary:
 |---|---|---|---|
 | GET /customers/{id} | REST | `openapi.yaml` | additive only |
 | CustomerCache.get | public API | `src/cache.py` | signature stable |
+
+## Open gaps
+
+<!-- Missing or vague outcome, acceptance criterion, contract/schema, or verification method. State impact and whether implementation is blocked. -->
+
+- <none | gap, impact, blocked?>
 
 ## Acceptance criteria
 
@@ -73,6 +84,8 @@ stable `AC-<number>` id and a verification method.
 - Interface checks: <project contract/schema command or "hash baseline">
 - Build and lint: <project commands>
 - Manual checks: <what a human must confirm, and who>
+
+Stop condition: all `AC-<number>` verification methods pass.
 
 Record every executed command and exit code in `.odd/evidence.json`.
 
