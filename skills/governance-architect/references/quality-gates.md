@@ -40,6 +40,10 @@ Answer yes to each, or record the gap as a finding:
 - [ ] Documented and implemented controls are distinguished.
 - [ ] Duplicated checks, handoffs and repetitive reporting have been reviewed.
 - [ ] Traceability chain is complete: objective → requirement → control → evidence → test → improvement.
+- [ ] Every material RAID entry has one named accountable human and a governance implication.
+- [ ] RAID relationships have a rationale and evidence label; causal claims are supported.
+- [ ] RAID closure is based on evidence, not a status change alone.
+- [ ] RAID is described as operational, not as enterprise risk management.
 - [ ] Framework references are recorded as references, not as compliance claims.
 - [ ] Assumptions and scope limitations are listed.
 - [ ] Independent assurance arrangements are stated or the absence is stated.
@@ -50,6 +54,7 @@ Answer yes to each, or record the gap as a finding:
 |---|---|
 | Discovery | Scope, functions, systems, suppliers, owners, controls and gaps recorded with evidence labels; maturity rated per area |
 | Architecture | Operating model, accountability matrix, decision rights matrix, process control points, escalation routes and supplier boundaries defined with named owners |
+| RAID management | Entries classified and linked; material entries scored, owned and connected to governance actions, decisions, controls and evidence; closure validated |
 | Control engineering | Requirements normalised and testable; controls specified with enforcement, evidence, owner, frequency, threshold, test; traceability matrix linked |
 | Assurance | Assertions, methods, samples, tolerances, testers and independence defined; findings classified with owners and re-test dates |
 | Continuous governance | Change triggers defined; impact assessment method agreed; artefact versioning and review cadence set |
@@ -60,6 +65,7 @@ Answer yes to each, or record the gap as a finding:
 Do not decide these on the user's behalf:
 
 - accepting material residual risk;
+- closing a material RAID entry or certifying control effectiveness from it;
 - approving a governance design as management's own;
 - interpreting a legal or regulatory obligation that changes scope;
 - resolving conflicting claims over decision rights or ownership;

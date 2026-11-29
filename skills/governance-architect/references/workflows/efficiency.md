@@ -1,4 +1,4 @@
-# Workflow 6 — Governance efficiency
+# Workflow 7 — Governance efficiency
 
 **Purpose.** Make governance leaner, not heavier. Identify duplication, unnecessary handoffs, repetitive reporting and approval bottlenecks, and redesign without reducing meaningful risk or assurance independence.
 

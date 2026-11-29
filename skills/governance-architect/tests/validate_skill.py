@@ -21,6 +21,7 @@ EXPECTED_REFERENCES = {
     "frameworks.md",
     "methodology.md",
     "quality-gates.md",
+    "raid.md",
 }
 EXPECTED_WORKFLOWS = {
     "architecture.md",
@@ -29,6 +30,7 @@ EXPECTED_WORKFLOWS = {
     "control-engineering.md",
     "discovery.md",
     "efficiency.md",
+    "raid-management.md",
     "supplier-example.md",
 }
 EXPECTED_TEMPLATES = {
@@ -41,6 +43,8 @@ EXPECTED_TEMPLATES = {
     "improvement-roadmap.md",
     "operating-model.md",
     "process-governance-map.md",
+    "raid-governance-report.md",
+    "raid-register.md",
     "supplier-governance-model.md",
     "traceability-matrix.md",
 }
@@ -116,6 +120,24 @@ def validate():
         rules_text = (ROOT / rules).read_text()
         check("document" in rules_text.lower() and "implemented" in rules_text.lower(),
               f"{rules}: documented vs implemented distinction missing")
+
+    raid_ref = (ROOT / "references/raid.md").read_text()
+    for term in ("Risks", "Assumptions", "Issues", "Dependencies", "contributes_to",
+                 "increases_likelihood", "invalidates", "RAID Analyst", "RAID Manager",
+                 "RAID Governance Advisor", "enterprise risk management"):
+        check(term in raid_ref, f"raid.md: missing RAID capability term '{term}'")
+
+    register = (ROOT / "references/templates/raid-register.md").read_text()
+    for term in ("RSK-n", "ASM-n", "ISS-n", "DEP-n", "RL-n", "Closure protocol",
+                 "Governance implication register"):
+        check(term in register, f"raid-register.md: missing structure '{term}'")
+
+    report = (ROOT / "references/templates/raid-governance-report.md").read_text()
+    check("Derived intelligence" in report,
+          "raid-governance-report.md: missing derived intelligence section")
+
+    for helper in ("scripts/raid.py", "tests/validate_raid.py"):
+        check((ROOT / helper).is_file(), f"{helper}: missing RAID helper")
 
     for path in ROOT.rglob("*.md"):
         for target in re.findall(r"\]\(([^)]+)\)", path.read_text()):

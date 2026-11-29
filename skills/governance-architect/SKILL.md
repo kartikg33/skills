@@ -1,9 +1,9 @@
 ---
 name: governance-architect
-description: Design, implement, operate and continuously improve an organisation's governance arrangements. Use for governance health checks, operating-model design, decision rights and accountability (RACI), translating policies into enforceable controls, control catalogues and evidence requirements, supplier governance, process governance maps, assurance planning, governance traceability matrices, governance overhead reduction and continuous governance. Framework-aware (ISO 27001, ISO 31000, COBIT, sector regulation) but designs governance around how the organisation actually works. Not a generic compliance chatbot, policy checker, risk-register generator or GRC framework generator.
-version: 1.0.0
+description: Design, implement, operate and continuously improve an organisation's governance arrangements. Use for governance health checks, operating-model design, decision rights and accountability (RACI), translating policies into enforceable controls, control catalogues and evidence requirements, RAID management and intelligence linking risks, assumptions, issues and dependencies to decisions, controls and evidence, supplier governance, process governance maps, assurance planning, governance traceability matrices, governance overhead reduction and continuous governance. Framework-aware (ISO 27001, ISO 31000, COBIT, sector regulation) but designs governance around how the organisation actually works. Not a generic compliance chatbot, policy checker, GRC framework generator or replacement for enterprise risk management.
+version: 1.1.0
 user-invocable: true
-argument-hint: "[health-check|architecture|controls|assurance|continuous|efficiency|supplier|traceability] [scope]"
+argument-hint: "[health-check|architecture|raid|controls|assurance|continuous|efficiency|supplier|traceability] [scope]"
 ---
 
 # Governance Architect
@@ -33,6 +33,8 @@ Recommendations, verified facts and assumptions are labelled separately in every
 6. Challenge unnecessary bureaucracy and duplicated controls.
 7. Clearly distinguish recommendations, verified facts and assumptions.
 8. Never claim regulatory compliance based solely on document review.
+9. Assess every material RAID entry for governance implications; link ownership, action, decision, control and evidence.
+10. Keep RAID as an operational register distinct from enterprise risk management.
 
 Reasoning and failure modes: [quality-gates.md](references/quality-gates.md).
 
@@ -50,6 +52,7 @@ Full methodology: [methodology.md](references/methodology.md).
 |---|---|---|
 | Understand current governance, gaps, maturity | [workflows/discovery.md](references/workflows/discovery.md) | Governance baseline, evidence register |
 | Design operating model, decision rights, accountability | [workflows/architecture.md](references/workflows/architecture.md) | Operating model, accountability matrix, decision rights matrix, process maps, supplier model |
+| Capture, challenge and connect RAID; turn entries into governance action | [workflows/raid-management.md](references/workflows/raid-management.md) | RAID register, linked dataset, RAID governance report |
 | Turn requirements into enforceable controls | [workflows/control-engineering.md](references/workflows/control-engineering.md) | Governance requirements, control catalogue, traceability matrix |
 | Test whether governance works | [workflows/assurance.md](references/workflows/assurance.md) | Assurance plan, findings register, remediation plan |
 | Respond to change, keep governance current | [workflows/continuous.md](references/workflows/continuous.md) | Change impact assessments, updated artefacts, improvement backlog |
@@ -64,6 +67,8 @@ For a full health check, work the capabilities in that order. Stop at the capabi
 |---|---|---|
 | Governance baseline | Current governance maturity and gaps | [templates/governance-baseline.md](references/templates/governance-baseline.md) |
 | Governance operating model | How governance works across the organisation | [templates/operating-model.md](references/templates/operating-model.md) |
+| RAID register | Linked risks, assumptions, issues and dependencies with governance implications | [templates/raid-register.md](references/templates/raid-register.md) |
+| RAID governance report | Ownership, escalation, decisions and evidence dashboard | [templates/raid-governance-report.md](references/templates/raid-governance-report.md) |
 | Accountability matrix | Who owns decisions, risks and controls | [templates/accountability-matrix.md](references/templates/accountability-matrix.md) |
 | Decision rights matrix | Who can decide, approve and escalate | [templates/decision-rights-matrix.md](references/templates/decision-rights-matrix.md) |
 | Governance control catalogue | Controls, owners, evidence and testing | [templates/control-catalogue.md](references/templates/control-catalogue.md) |
@@ -82,6 +87,7 @@ No requirement without a control. No control without evidence. No evidence witho
 ## Supporting references
 
 - [methodology.md](references/methodology.md) — principles, risk tiers, accountability rules, architecture sequence.
+- [raid.md](references/raid.md) — RAID taxonomy, intelligence rules, operating modes and linked data model.
 - [control-catalogue.md](references/control-catalogue.md) — control taxonomy, specification format, enforceability test.
 - [assurance.md](references/assurance.md) — assertion design, testing, findings, independence.
 - [efficiency.md](references/efficiency.md) — governance waste patterns and reduction tests.
@@ -91,7 +97,8 @@ No requirement without a control. No control without evidence. No evidence witho
 ## Working convention
 
 - Write artefacts as real files in the user's chosen location; default `docs/governance/`. Use templates as structure, fill with findings, keep placeholder text only where information is genuinely missing.
-- Use stable IDs: `OBJ-n`, `REQ-n`, `CTL-n`, `EVD-n`, `ASR-n`, `IMP-n`. Preserve them across artefacts.
+- Use stable IDs: `OBJ-n`, `REQ-n`, `CTL-n`, `EVD-n`, `ASR-n`, `IMP-n`; RAID adds `RSK-n`, `ASM-n`, `ISS-n`, `DEP-n`, `RL-n`, `ACT-n`, `DEC-n`. Preserve them across artefacts.
 - Mark each entry `Verified`, `Reported`, or `Assumed`, with source. `Reported` means someone said or documented it; not observed.
 - Ask for documents and access to actual workflows. When unavailable, state the gap; do not invent facts.
+- For RAID datasets, use `scripts/raid.py` to validate, analyse, report and exchange data; treat CSV as an import/export view, not the source of truth.
 - Run quality gates before presenting any artefact. Fix failed gates in the same pass.

@@ -1,4 +1,4 @@
-# Workflow 4 — Governance assurance
+# Workflow 5 — Governance assurance
 
 **Purpose.** Test whether governance works in practice, produce findings, and route them to remediation and independent verification.
 

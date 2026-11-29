@@ -1,4 +1,4 @@
-# Workflow 5 — Continuous governance
+# Workflow 6 — Continuous governance
 
 **Purpose.** Keep governance relevant as the organisation changes. Assess governance implications of change, re-test affected controls, and maintain artefacts.
 
@@ -10,7 +10,7 @@
 - Incident, control failure, material exception or override.
 - New or changed legal, regulatory or framework obligation.
 - Control performance drift or missed review date.
-- Efficiency redesign from workflow 6.
+- Efficiency redesign from workflow 7.
 
 ## Steps
 

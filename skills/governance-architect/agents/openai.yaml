@@ -3,6 +3,6 @@
 
 interface:
   display_name: "Governance architect"
-  short_description: "Design enforceable governance into workflows, decisions, controls, evidence and assurance"
+  short_description: "Design enforceable governance into workflows, decisions, controls, RAID, evidence and assurance"
 policy:
   allow_implicit_invocation: true
