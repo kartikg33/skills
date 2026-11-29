@@ -8,7 +8,8 @@ description: >
   fixing bugs, changing existing systems, designing APIs, building tools,
   or making architectural changes. Keeps the intended outcome, acceptance
   criteria, expected behaviour, and interface contracts authoritative
-  throughout implementation.
+  throughout implementation. Keeps scope narrow and stops when acceptance
+  passes.
 license: Apache-2.0
 compatibility: opencode, claude-code, openai-codex
 metadata:
@@ -100,6 +101,26 @@ Always apply these principles:
 - Do not introduce heavyweight workflows, frameworks, or tooling unless
   there is a demonstrable benefit.
 
+### 2.6 Lean execution
+
+Before implementation, define the outcome, acceptance criteria, non-goals,
+affected interface contracts and schemas, and verification method for each
+criterion. Call out any missing or vague item. Treat material gaps as blockers;
+for minor gaps, state a bounded assumption and continue.
+
+Trace the request from its entry point through the layers that own the relevant
+invariants. Deliver a coherent end-to-end path across those layers. Reuse a
+fitting seam; refactor only when a patch would duplicate behaviour, weaken
+ownership, or hide the root cause.
+
+Omit polish, modes, providers, extensibility, configuration, dependencies,
+services, migrations, and new surfaces unless an acceptance criterion or the
+feature lifecycle (install, run, retire) requires them. State any material
+tradeoff. Keep the system runnable and preserve existing invariants.
+
+Exercise the path with focused proof. Stop when acceptance passes. Report only
+material omissions and the condition that would trigger follow-up work.
+
 ## 3. The ODD workflow
 
 Follow these stages for development work.
@@ -116,11 +137,14 @@ Understand:
 1. What problem are we solving?
 2. Who or what experiences this problem?
 3. What should be different when the work is complete?
-4. What is explicitly in scope?
+4. What is explicitly in scope? What non-goals apply?
 5. What is out of scope?
 6. What existing behaviour must remain unchanged?
 7. What constraints or dependencies influence the solution?
 8. How will we know the outcome has been achieved?
+9. Which interface contracts or schemas are affected, and where are they
+   defined?
+10. How will each acceptance criterion be verified?
 
 Translate the request into observable outcomes and acceptance criteria.
 
@@ -145,6 +169,11 @@ intended outcome.
 Ask focused clarification questions when necessary. Otherwise, document
 reasonable assumptions and proceed.
 
+Before implementation, record the outcome, acceptance criteria, non-goals,
+affected contracts and schemas, and verification approach. If any are missing
+or vague, name the specific gap. Do not fill a gap with speculative features,
+configuration, or polish.
+
 Helper: write the outcome to `outcome.json` using
 [templates/outcome-spec.md](templates/outcome-spec.md), then run
 `python3 scripts/validate_spec.py outcome.json` before touching code.
@@ -164,6 +193,11 @@ Understand:
 - Relevant documentation and previous design decisions.
 
 Prefer extending existing patterns over introducing new ones.
+
+Trace the entry point through the layers that own the relevant invariants.
+Deliver the change across the responsible layers as a coherent end-to-end path.
+Do not force the work into one convenient file if the behaviour belongs
+elsewhere.
 
 Do not assume that the requested feature exists in isolation.
 
@@ -185,6 +219,9 @@ A useful specification captures:
 **Requirements**
 - What must the solution do?
 - What observable behaviours are expected?
+
+**Non-goals**
+- What this work deliberately will not attempt.
 
 **Constraints**
 - What must not change?
@@ -243,6 +280,10 @@ Depending on the work, these may include:
 
 Define the expected contract explicitly.
 
+Name the contract artifact or schema for each affected boundary. If none exists
+or a schema is undefined, call out the gap before implementation. Do not invent
+an interface as a side effect.
+
 For relevant interfaces, establish:
 
 1. Inputs and their validation rules.
@@ -285,6 +326,10 @@ with `python3 scripts/check_interfaces.py outcome.json`. See
 
 Translate acceptance criteria and interface contracts into executable
 verification wherever practical.
+
+Do not treat a criterion as ready when it has no verification method or
+practical test. Name the gap and decide whether to ask, use a manual proof, or
+record an explicit limitation before implementation.
 
 Follow the Red-Green-Refactor cycle:
 
@@ -352,6 +397,15 @@ During implementation:
 - Do not add speculative features.
 - Preserve existing behaviour.
 - Keep dependencies and abstractions proportionate.
+- Trace and change the complete path from entry point to outcome across the
+  owning layers.
+- Reuse a fitting seam. Refactor only when a patch would duplicate behaviour,
+  weaken ownership, or hide a root cause.
+- Keep the system runnable and preserve existing invariants.
+- Omit polish, modes, providers, extensibility, configuration, dependencies,
+  services, migrations, and new surfaces unless acceptance or lifecycle
+  (install, run, retire) requires them. State material tradeoffs.
+- Stop once the acceptance criteria pass; do not add unrelated improvement.
 - Run relevant tests as implementation progresses.
 
 When a test fails, investigate the underlying cause.
@@ -379,6 +433,10 @@ against the declared scope; re-run it during long sessions to catch drift.
 Do not stop when the code compiles or the tests pass.
 
 Evaluate the finished work against all three disciplines.
+
+Exercise the implemented path end-to-end with focused proof tied to the
+acceptance criteria. Stop when those criteria pass. Do not continue with
+unrelated polish or speculative hardening.
 
 **SDD — Specification verification**
 - Does the implementation satisfy the original requirements?
@@ -442,8 +500,12 @@ Include:
 4. **Interfaces:** What contracts were introduced or preserved?
 5. **Tests:** What tests were added or changed?
 6. **Verification:** Which checks were executed and their results?
-7. **Limitations:** What remains unverified or incomplete?
-8. **Follow-up:** Are there any known risks or outstanding decisions?
+7. **Limitations and gaps:** What lacks evidence, what was missing upfront,
+   and what remains unverified or incomplete?
+8. **Follow-up:** Are there any known risks or outstanding decisions? What
+   would trigger further work?
+
+Report only material omissions and the specific trigger for follow-up work.
 
 Be explicit about the difference between:
 - Implemented.
@@ -617,6 +679,11 @@ Avoid the following:
 | Changing contracts to suit implementation | Protect agreed interfaces |
 | Changing tests to make code pass | Investigate the actual failure |
 | Large, unrelated refactors | Keep changes focused |
+| Starting with a missing or vague outcome, contract, or verification method | Call out the gap before implementation |
+| Over-polishing or speculative extensibility | Omit unless acceptance requires it |
+| Local patch hiding a root cause | Change the owning layers along the end-to-end path |
+| New surface, dependency, config, service, or migration without a need | Tie it to acceptance or lifecycle; state the tradeoff |
+| Continuing after acceptance passes | Stop; report only material gaps and triggers |
 | Claiming success because code compiles | Verify the delivered outcome |
 | Reporting tests that were never run | Report evidence honestly |
 | Declaring completion without checking requirements | Evaluate SDD, TDD, and IDD |
@@ -635,6 +702,8 @@ Before declaring work complete, evaluate the following checklist.
 - [ ] The original problem and intended outcome are understood.
 - [ ] The solution addresses the actual problem.
 - [ ] Acceptance criteria have been evaluated.
+- [ ] Explicit non-goals are defined.
+- [ ] Upfront gaps in outcome, spec, contract, or verification were called out.
 - [ ] Scope has remained controlled.
 
 ### Specification (SDD)
@@ -645,12 +714,14 @@ Before declaring work complete, evaluate the following checklist.
 
 ### Tests (TDD)
 - [ ] Relevant expected behaviours have been defined in tests.
+- [ ] Each criterion has a verification method or explicit limitation.
 - [ ] New and relevant regression tests pass.
 - [ ] Existing relevant tests pass.
 - [ ] Important edge cases and failure scenarios are covered.
 - [ ] No tests have been weakened or removed to manufacture success.
 
 ### Interfaces (IDD)
+- [ ] Affected schemas and contracts were defined upfront or their absence stated.
 - [ ] Agreed interfaces and schemas are respected.
 - [ ] Inputs, outputs, and errors are verified.
 - [ ] Relevant integrations and user journeys work.
@@ -659,6 +730,9 @@ Before declaring work complete, evaluate the following checklist.
 ### Quality and verification
 - [ ] Implementation follows project conventions.
 - [ ] Changes are focused and proportionate.
+- [ ] No polish, speculative extensibility, or unnecessary surface/dependency added.
+- [ ] End-to-end path was exercised with focused proof; system stayed runnable.
+- [ ] Stop condition reached: acceptance criteria passed.
 - [ ] Relevant build, type, lint, and validation checks have been executed.
 - [ ] Known limitations and unverified areas are documented.
 - [ ] Completion is supported by evidence.
@@ -681,6 +755,9 @@ Keep these statements in mind throughout every development task:
 9. Be transparent about evidence, failures, and limitations.
 10. Optimise for working software and reduced human intervention, not
     lines of code, completed tasks, or documentation volume.
+11. Call out gaps in the outcome, specification, contract, or verification
+    before implementing.
+12. Stop when acceptance passes; report only material omissions and triggers.
 
 ## 10. The ultimate rule
 
@@ -695,6 +772,7 @@ It produces software that:
 - Respects its interfaces.
 - Fits into the existing system.
 - Preserves required functionality.
+- Adds no speculative scope or polish.
 - Can be verified through meaningful evidence.
 
 That is Outcome-Driven Development.
