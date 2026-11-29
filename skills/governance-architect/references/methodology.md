@@ -122,15 +122,6 @@ RAID is the operational register through which governance becomes visible in day
 
 **Governance action and assurance** → ownership · escalation · decisions · controls · evidence · closure
 
-| RAID event | Governance response |
-|---|---|
-| High risk identified | Review risk appetite and control adequacy |
-| Assumption invalidated | Reassess decisions based on that assumption |
-| Critical issue raised | Trigger escalation and corrective action |
-| Dependency threatened | Review accountability and contingency arrangements |
-| Risk accepted | Record authorised risk acceptance |
-| Issue closed | Validate evidence and control effectiveness |
-
-Every material RAID entry is assessed for governance implications. Entries are linked, not isolated: a dependency can contribute to an issue, an issue can increase the likelihood of a risk, and a risk can invalidate an assumption. These relationships drive escalation, decisions and control review. See [raid.md](raid.md).
+Every material RAID entry is assessed for governance implications. Entries are linked, not isolated: a dependency can contribute to an issue, an issue can increase the likelihood of a risk, and a risk can invalidate an assumption. These relationships drive escalation, decisions and control review. Governance responses by event are in [raid.md](raid.md).
 
 RAID remains an operational register. Risk management is the wider process of identifying, assessing, treating, monitoring and accepting risk. Governance is the accountability, decision-making, control, evidence and oversight system for both. Connect them; do not conflate them.

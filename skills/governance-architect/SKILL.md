@@ -40,11 +40,7 @@ Reasoning and failure modes: [quality-gates.md](references/quality-gates.md).
 
 ## Principles
 
-Five foundations: ownership cannot be outsourced; governance built into the way work happens; enforceable, not merely documented; reduce operational waste; continuously verified.
-
-Four extensions: risk-proportionate governance; governance by design and by default; human accountability; independent assurance remains necessary.
-
-Full methodology: [methodology.md](references/methodology.md).
+Ownership stays human; governance is built into work, enforceable, low-waste and continuously verified; controls are risk-proportionate by design and independent assurance remains necessary. Never replace human accountability. Full method: [methodology.md](references/methodology.md).
 
 ## Capability router
 
