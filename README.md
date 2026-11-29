@@ -24,6 +24,7 @@ OpenCode also reads `.claude/skills` and `.agents/skills`, so any of the three w
 | Skill | What it does |
 |---|---|
 | [`rdk-knowledge-parser`](skills/rdk-knowledge-parser/SKILL.md) | Maps every dependency of an RDK / RDK-B component: IPC (sysevent, syscfg, PSM, CCSP bus, rbus, D-Bus, MQTT, msgpack, file IPC), external processes (v_secure_system, systemctl, iptables, ioctl, netlink), data model and cloud (TR-181, RFC, T2, logs, WebConfig, USP), and build (Yocto, autotools, cmake, libraries, feature flags). Ships a full-tree scanner, a C call extractor with direction/gate/resolution/HAL/rootfs hints, a graph-alignment reference, and coverage validators. |
+| [`governance-architect`](skills/governance-architect/SKILL.md) | Designs governance into the operating model, workflows, systems and architecture. Runs health checks, designs decision rights and accountability, turns requirements into enforceable controls with evidence and tests, governs suppliers, plans assurance, removes governance waste and keeps arrangements current. Ships six workflows, eleven artefacts including a mandatory traceability matrix, and a structural validator. |
 
 ## Layout
 
