@@ -1,0 +1,8 @@
+# Copyright 2026 Kartik Gohil
+# SPDX-License-Identifier: Apache-2.0
+
+interface:
+  display_name: "Governance architect"
+  short_description: "Design enforceable governance into workflows, decisions, controls, evidence and assurance"
+policy:
+  allow_implicit_invocation: true
