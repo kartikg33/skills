@@ -1,0 +1,8 @@
+# Copyright 2026 Kartik Gohil
+# SPDX-License-Identifier: Apache-2.0
+
+interface:
+  display_name: "Outcome-driven development"
+  short_description: "Deliver evidence-backed outcomes using SDD, TDD and IDD guardrails"
+policy:
+  allow_implicit_invocation: true
