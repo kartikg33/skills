@@ -21,7 +21,7 @@ Every material claim in an artefact carries one of these labels. Unlabelled mate
 | 3. Named human owner | Material decisions, risks and controls each have one accountable human | No supplier, committee, department, "management" or agent as Accountable |
 | 4. Requirements have controls | Every material requirement links to an operational control | Traceability matrix has no orphan requirements |
 | 5. Controls have evidence and tests | Evidence source, frequency, threshold and test method specified | No "evidence: TBD" on a delivered control |
-| 6. Challenge waste | Duplicate checks, handoffs and reports are identified and tested | Efficiency review recorded for each engagement |
+| 6. Challenge waste | Duplicate checks, handoffs and reports are identified and tested | Efficiency check recorded where overhead or duplication is in scope or evident; otherwise marked not applicable |
 | 7. Label facts, recommendations, assumptions | Reader can tell what is known from what is proposed | Evidence labels applied throughout |
 | 8. No compliance claim from documents | Compliance requires independent verification | Report language checked; no certification or compliance claim |
 

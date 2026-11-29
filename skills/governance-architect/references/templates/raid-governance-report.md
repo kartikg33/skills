@@ -17,6 +17,9 @@
 | Decisions required | <n> | <delta> | <human decisions outstanding> |
 | Overdue actions | <n> | <delta> | <delivery and control risk> |
 
+Open counts cover `open` and `monitoring`. Material exposure also includes
+`invalidated`; it excludes `accepted` and `closed`.
+
 ## Material exposure
 
 | ID | Type | Title | Tier | Owner (A) | Governance implication | Control / decision | Status |

@@ -410,8 +410,3 @@ def load_evidence_bundle(path: str | None) -> tuple[dict | None, str | None]:
 
 def add_common_args(parser) -> None:
     parser.add_argument("--human", action="store_true", help="human output only")
-
-
-def finish(parser, result: Result) -> None:
-    emit(result, getattr(parser, "_human", False))
-    sys.exit(result.exit_code)

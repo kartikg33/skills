@@ -28,6 +28,8 @@ LEVEL_EXIT = {"pass": PASS, "info": PASS, "warn": WARN, "fail": FAIL, "error": E
 TYPES = {"risk", "assumption", "issue", "dependency"}
 PREFIX = {"risk": "RSK", "assumption": "ASM", "issue": "ISS", "dependency": "DEP"}
 ENTRY_STATUSES = {"open", "monitoring", "accepted", "invalidated", "closed"}
+OPEN_STATUSES = {"open", "monitoring"}
+EXPOSED_STATUSES = {"open", "monitoring", "invalidated"}
 ACTION_STATUSES = {"open", "in_progress", "done", "closed"}
 DECISION_STATUSES = {"open", "made", "closed"}
 LABELS = {"Verified", "Reported", "Assumed"}
@@ -467,8 +469,9 @@ def report_markdown(data: dict[str, Any], analysis: Result) -> str:
     counts = {kind: 0 for kind in TYPES}
     material = 0
     for entry in data["entries"]:
-        counts[entry["type"]] += 1
-        if entry.get("material"):
+        if entry["status"] in OPEN_STATUSES:
+            counts[entry["type"]] += 1
+        if entry.get("material") and entry["status"] in EXPOSED_STATUSES:
             material += 1
 
     signals = [f for f in analysis.findings if f["level"] == "info"]
@@ -508,7 +511,10 @@ def report_markdown(data: dict[str, Any], analysis: Result) -> str:
         "| ID | Type | Title | Tier | Accountable (A) | Governance implication | Status |",
         "|---|---|---|---|---|---|---|",
     ])
-    material_entries = [entry for entry in data["entries"] if entry.get("material")]
+    material_entries = [
+        entry for entry in data["entries"]
+        if entry.get("material") and entry["status"] in EXPOSED_STATUSES
+    ]
     if not material_entries:
         lines.append("| — | — | No material entries | — | — | — | — |")
     for entry in material_entries:

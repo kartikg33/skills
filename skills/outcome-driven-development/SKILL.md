@@ -63,7 +63,7 @@ stages can happen inline; do not create documents for their own sake.
 
 | Stage | Do | Gate | Detail |
 |---|---|---|---|
-| 1. Outcome (SDD) | State problem, user/system outcome, in scope, non-goals, constraints and verification for each criterion. Write `outcome.json`. | No material ambiguity remains. | [sdd-practices.md](references/sdd-practices.md), [outcome-spec.md](templates/outcome-spec.md) |
+| 1. Outcome (SDD) | State problem, user/system outcome, in scope, non-goals, constraints and verification for each criterion. For non-trivial work, write `outcome.json`; trivial work may stay inline. | No material ambiguity remains. | [sdd-practices.md](references/sdd-practices.md), [outcome-spec.md](templates/outcome-spec.md) |
 | 2. Existing system | Trace the request from entry point through layers owning the invariants. Find conventions, dependencies, tests and contracts. | Coherent end-to-end path identified. | Repository itself |
 | 3. Specification (SDD) | Write a concise spec only when the change warrants it. Keep one source of truth with `outcome.json`. | Criteria observable, IDs stable, gaps stated. `validate_spec.py` | [outcome-spec.md](templates/outcome-spec.md), [decision-record.md](templates/decision-record.md) |
 | 4. Interfaces (IDD) | Inventory affected boundaries, schemas, inputs, outputs, errors and compatibility. Name contract artifacts. | Gaps named; no invented interface. `check_interfaces.py` | [idd-practices.md](references/idd-practices.md) |
@@ -72,7 +72,7 @@ stages can happen inline; do not create documents for their own sake.
 | 7. Verify | Exercise the path with focused proof. Run project tooling for tests, types, lint, build, schemas and contracts as relevant. Record real commands and exit codes. | Every required criterion is evidence-backed. `check_tdd.py`, `check_evidence.py` | [verification-guidelines.md](references/verification-guidelines.md) |
 | 8. Report | Summarise outcome, changes, evidence, limitations and follow-up trigger. | Gate result stated honestly. `generate_report.py` | [verification-report.md](templates/verification-report.md) |
 
-Script links in the gate column refer to section 4: `validate_spec.py`,
+Script names in the gate column are defined in section 4: `validate_spec.py`,
 `check_interfaces.py`, `check_acceptance.py`, `check_scope.py`, `check_tdd.py`,
 `check_evidence.py` and `generate_report.py`.
 
@@ -81,7 +81,7 @@ Script links in the gate column refer to section 4: `validate_spec.py`,
 Helpers are optional, composable, stdlib-only checks. They do not install
 tools, invent test runners or grant approval. Use existing repository tooling;
 do not introduce OpenSpec, Spec Kit or another specification framework as a
-prerequisite.
+prerequisite. Skip helpers for trivial work; project tooling is sufficient.
 
 | Script | Catches |
 |---|---|

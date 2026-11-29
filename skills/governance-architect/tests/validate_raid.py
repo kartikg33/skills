@@ -243,6 +243,18 @@ class RaidScriptTests(unittest.TestCase):
         self.assertIn("RISK_CHAIN", text)
         self.assertIn("Material exposure", text)
 
+    def test_report_open_count_excludes_closed_entries(self) -> None:
+        data = copy.deepcopy(fixture())
+        data["entries"][0]["status"] = "closed"
+        data["entries"][0]["closure_evidence"] = ["EVD-1"]
+        self.write(self.dataset, data)
+        report = self.root / "closed-risk-report.md"
+        code, payload, _ = self.run_script(
+            "report", self.dataset, "--out", report, "--as-of", AS_OF
+        )
+        self.assertEqual(code, 0, payload)
+        self.assertIn("| Open risks | 0 |", report.read_text(encoding="utf-8"))
+
     def test_csv_round_trip_preserves_relationships(self) -> None:
         csv_dir = self.root / "exchange"
         code, payload, _ = self.run_script("to-csv", self.dataset, "--out-dir", csv_dir)
